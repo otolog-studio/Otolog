@@ -30,7 +30,9 @@ nav{display:flex;max-width:480px;margin:0 auto;padding:6px;gap:6px}nav button{fl
   <div id="vRew" class="card" style="display:none"><h2>ごほうび・称号</h2><p><strong>累計称号：</strong><span id="rTxt"></span></p><p id="expTxt" style="font-size:.9rem;margin-top:4px"></p><hr><p><strong id="sLbl"></strong><span id="sTxt"></span></p><p id="mTxt" style="font-size:.9rem;margin-top:4px"></p><hr><button id="shBtn">SNSでシェア</button><div id="shBox" style="display:none;margin-top:8px"><textarea id="shArea" rows="4" readonly></textarea><button id="cpBtn">コピー</button><span id="cpSt"></span></div><br><br><button onclick="go('vHome')" class="sub">ホームに戻る</button></div>
   <div id="vNote" class="card" style="display:none"><h2>練習ノート</h2><div id="nBtns" style="margin-bottom:8px"></div><h3 id="nInstTitle"></h3><div>次回レッスン・目標日：<input type="date" id="nDate"></div><div>場所：<input id="nPlace" placeholder="教室名や練習スタジオなど"></div><div>アドバイス・練習のコツ：<textarea id="nMemo" rows="4" placeholder="先生に言われたことやコツをメモ！"></textarea></div><button id="sNote">ノートを保存</button><span id="nMsg"></span><br><br><button onclick="go('vHome')" class="sub">ホームに戻る</button></div>
 </div>
-<div class="bar"><nav><button id="nRec">記録</button><button id="nRew">ごほうび</button><button id="nNote">ノート</button></nav><div class="ad">広告スペース</div></div>
+<div class="bar"><nav><button id="nRec">記録</button><button id="nRew">ごほうび</button><button id="nNote">ノート</button></nav><div class="ad"><!-- admax -->
+<script src="https://adm.shinobi.jp/s/2387b3a1adaf3d50ec70b28a765a723b"></script>
+<!-- admax --></div></div>
 <script>
 const KEY="otolog_app_v2",$=id=>document.getElementById(id),RANKS=[[0,"名もなき見習い"],[30,"路地裏の演奏者"],[120,"街角のパフォーマー"],[300,"ライブハウスの新星"],[900,"注目のソリスト"],[1800,"ホールを沸かす奏者"],[3600,"熟練のヴィルトゥオーゾ"],[6000,"伝説のマエストロ"],[18000,"歴史に名を刻む巨匠"],[60000,"音楽の神に愛されし者"],[600000,"【到達不能領域】音の創造主"]];
 let cur="",recs=[],notes={},flt="すべて",curN="";
