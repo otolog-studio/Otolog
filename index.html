@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ja" translate="no">
+<head><meta charset="UTF-8"><meta name="google" content="notranslate"><meta name="viewport" content="width=device-width,initial-scale=1"><title>音ログ</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:sans-serif;background:#f4f7fa;color:#14213d;padding-bottom:125px}
+header{background:#0f1c3f;color:#fff;text-align:center;padding:14px;font-size:1.3rem;font-weight:bold;letter-spacing:2px}
+.wrap{max-width:480px;margin:0 auto;padding:16px}.card{background:#fff;border:1.5px solid #264673;border-radius:12px;padding:14px;margin-bottom:14px}
+h2{font-size:1.05rem;color:#1b365d;border-left:4px solid #264673;padding-left:8px;margin-bottom:10px}h3{font-size:1rem;color:#0f1c3f;margin-bottom:8px}
+button{background:#264673;color:#fff;border:none;border-radius:8px;padding:8px 12px;font-size:.9rem;cursor:pointer;margin:3px 2px;flex-shrink:0}
+.sub{background:#fff;color:#264673;border:1.5px solid #264673}.del{background:#e6ecf5;color:#1b365d;padding:8px 10px}
+.row{display:flex;align-items:center;gap:6px;margin-bottom:8px}.main{flex:1;text-align:left;font-weight:bold;padding:11px 14px;background:#1b365d;word-break:break-all}
+.row input{flex:1;margin:0;min-width:0}
+#add{width:100%;background:#fff;color:#264673;border:2px dashed #264673;font-weight:bold;font-size:1.1rem;margin-top:4px}
+input,textarea{width:100%;padding:8px;border:1.5px solid #a3b8d9;border-radius:6px;margin:6px 0 10px;font-size:.95rem;background:#fff}
+input[type="checkbox"]{width:auto;margin:0 4px 0 0}#msg,#nMsg,#cpSt{color:#1b365d;font-weight:bold;font-size:.85rem;margin-top:6px}
+ul{list-style:none}li{background:#f8fafd;border-left:3px solid #264673;padding:8px 10px;margin-bottom:6px;border-radius:4px;font-size:.9rem}
+hr{border:none;border-top:1px solid #d6e0f0;margin:10px 0}.bar{position:fixed;bottom:0;left:0;right:0;background:#0f1c3f;z-index:10}
+nav{display:flex;max-width:480px;margin:0 auto;padding:6px;gap:6px}nav button{flex:1;margin:0;background:#264673;padding:10px 4px;font-weight:bold}
+.ad{background:#1b365d;color:#cfd9e8;text-align:center;font-size:.75rem;padding:10px;border-top:1px solid #2c4c7e}
+</style></head>
+<body>
+<header>音ログ</header>
+<div class="wrap">
+  <div id="vHome">
+    <div class="card"><div><strong>今日の目標：</strong><span id="gTxt">基礎練習を30分やる！</span> <button id="eGoal" class="sub">✎</button></div><div id="gEdit" style="display:none"><input id="gIn"><button id="sGoal">決定</button></div></div>
+    <div class="card"><h2>今日の記録</h2><div id="list"></div><button id="add">＋ 楽器を追加</button><p id="msg"></p></div>
+    <div id="recBox" class="card" style="display:none"><h3 id="selInst"></h3><div>時間(分)：<input type="number" id="minIn" value="30" min="1"></div><div style="margin-bottom:8px"><label><input type="checkbox" id="gChk">今日の目標達成！(EXP1.5倍)</label></div><div>メモ：<input id="memoIn" placeholder="今日やった曲や課題"></div><button id="sRec">保存</button><button id="cRec" class="sub">とじる</button></div>
+  </div>
+  <div id="vHist" class="card" style="display:none"><h2>これまでの練習履歴</h2><div id="fBtns" style="margin-bottom:8px"></div><p id="totTxt" style="font-weight:bold;margin-bottom:8px"></p><p id="empTxt">まだ記録がないわよ！</p><ul id="hList"></ul><br><button onclick="go('vHome')" class="sub">ホームに戻る</button></div>
+  <div id="vRew" class="card" style="display:none"><h2>ごほうび・称号</h2><p><strong>累計称号：</strong><span id="rTxt"></span></p><p id="expTxt" style="font-size:.9rem;margin-top:4px"></p><hr><p><strong id="sLbl"></strong><span id="sTxt"></span></p><p id="mTxt" style="font-size:.9rem;margin-top:4px"></p><hr><button id="shBtn">SNSでシェア</button><div id="shBox" style="display:none;margin-top:8px"><textarea id="shArea" rows="4" readonly></textarea><button id="cpBtn">コピー</button><span id="cpSt"></span></div><br><br><button onclick="go('vHome')" class="sub">ホームに戻る</button></div>
+  <div id="vNote" class="card" style="display:none"><h2>練習ノート</h2><div id="nBtns" style="margin-bottom:8px"></div><h3 id="nInstTitle"></h3><div>次回レッスン・目標日：<input type="date" id="nDate"></div><div>場所：<input id="nPlace" placeholder="教室名や練習スタジオなど"></div><div>アドバイス・練習のコツ：<textarea id="nMemo" rows="4" placeholder="先生に言われたことやコツをメモ！"></textarea></div><button id="sNote">ノートを保存</button><span id="nMsg"></span><br><br><button onclick="go('vHome')" class="sub">ホームに戻る</button></div>
+</div>
+<div class="bar"><nav><button id="nRec">記録</button><button id="nRew">ごほうび</button><button id="nNote">ノート</button></nav><div class="ad">広告スペース</div></div>
+<script>
+const KEY="otolog_app_v2",$=id=>document.getElementById(id),RANKS=[[0,"名もなき見習い"],[30,"路地裏の演奏者"],[120,"街角のパフォーマー"],[300,"ライブハウスの新星"],[900,"注目のソリスト"],[1800,"ホールを沸かす奏者"],[3600,"熟練のヴィルトゥオーゾ"],[6000,"伝説のマエストロ"],[18000,"歴史に名を刻む巨匠"],[60000,"音楽の神に愛されし者"],[600000,"【到達不能領域】音の創造主"]];
+let cur="",recs=[],notes={},flt="すべて",curN="";
+function save(){localStorage.setItem(KEY,JSON.stringify({g:$("gTxt").textContent,i:[...$("list").children].map(r=>r.firstChild.textContent),r:recs,n:notes}));}
+function load(){const raw=localStorage.getItem(KEY);if(!raw){addInst("楽器1");save();return;}const d=JSON.parse(raw);if(d.g)$("gTxt").textContent=d.g;if(d.r)recs=d.r;if(d.n)notes=d.n;(d.i&&d.i.length?d.i:["楽器1"]).forEach(addInst);}
+function go(id){["vHome","vHist","vRew","vNote"].forEach(v=>$(v).style.display=v===id?"block":"none");}
+$("eGoal").onclick=()=>{$("gIn").value=$("gTxt").textContent;$("gEdit").style.display="block";};
+$("sGoal").onclick=()=>{setTimeout(()=>{if($("gIn").value.trim()){$("gTxt").textContent=$("gIn").value.trim();save();}$("gEdit").style.display="none";},50);};
+function addInst(name){
+  if($("list").children.length>=5){$("msg").textContent="5個までよ！";return;}$("msg").textContent="";
+  const row=document.createElement("div"),b=document.createElement("button"),e=document.createElement("button"),d=document.createElement("button");
+  row.className="row";b.className="main";e.className="sub";d.className="del";b.textContent=name;e.textContent="✎";d.textContent="×";
+  b.onclick=()=>{cur=b.textContent;$("selInst").textContent=cur+" の記録";$("recBox").style.display="block";};
+  e.onclick=()=>{
+    const inp=document.createElement("input"),ok=document.createElement("button");inp.type="text";inp.value=b.textContent;ok.textContent="決定";
+    const finish=()=>{setTimeout(()=>{const old=b.textContent,nw=inp.value.trim();if(nw){b.textContent=nw;recs.forEach(r=>{if(r.i===old)r.i=nw;});if(notes[old]){notes[nw]=notes[old];delete notes[old];}}row.replaceChild(b,inp);row.replaceChild(e,ok);save();},50);};
+    ok.onclick=finish;inp.onkeydown=ev=>{if(ev.key==="Enter"&&!ev.isComposing)finish();};
+    row.replaceChild(inp,b);row.replaceChild(ok,e);inp.focus();
+  };
+  d.onclick=()=>{row.remove();$("msg").textContent="";if(cur===b.textContent)$("recBox").style.display="none";save();};
+  row.append(b,e,d);$("list").append(row);
+}
+$("add").onclick=()=>{addInst("楽器"+($("list").children.length+1));save();};$("cRec").onclick=()=>$("recBox").style.display="none";
+$("sRec").onclick=()=>{const m=Number($("minIn").value),g=$("gChk").checked,memo=$("memoIn").value.trim();if(!m||m<=0){$("msg").textContent="1分以上入力しなさい！";return;}const exp=g?Math.round(m*1.5):m,now=new Date();recs.unshift({d:now.toLocaleDateString("ja-JP"),mk:now.getFullYear()+"-"+(now.getMonth()+1),i:cur,m,g,exp,memo});save();$("msg").textContent="保存したわよ！(+"+exp+"EXP)";$("memoIn").value="";$("gChk").checked=false;$("recBox").style.display="none";};
+function showHist(f){flt=f;$("fBtns").innerHTML="";const names=["すべて",...new Set([...[...$("list").children].map(r=>r.firstChild.textContent),...recs.map(r=>r.i)])];names.forEach(n=>{const btn=document.createElement("button");btn.textContent=n===flt?"【"+n+"】":n;if(n!==flt)btn.className="sub";btn.onclick=()=>showHist(n);$("fBtns").append(btn);});const list=flt==="すべて"?recs:recs.filter(r=>r.i===flt);$("hList").innerHTML="";let tot=0;$("empTxt").style.display=list.length?"none":"block";list.forEach(r=>{tot+=r.m;const li=document.createElement("li");li.textContent=`${r.d}｜${r.i}：${r.m}分${r.g?"★達成":""}${r.memo?"("+r.memo+")":""}`;$("hList").append(li);});$("totTxt").textContent=flt+"の合計："+tot+"分";}
+function showRew(){const now=new Date(),mk=now.getFullYear()+"-"+(now.getMonth()+1),mo=now.getMonth()+1;$("sLbl").textContent=mo+"月限定称号：";let exp=0,mm=0;recs.forEach(r=>{exp+=(r.exp||r.m);if(r.mk===mk)mm+=r.m;});let rk=RANKS[0],nxt=null;RANKS.forEach((x,idx)=>{if(exp>=x[0]){rk=x;nxt=RANKS[idx+1]||null;}});$("rTxt").textContent=rk[1];$("expTxt").textContent=nxt?`累計：${exp}EXP（次「${nxt[1]}」まであと${nxt[0]-exp}EXP）`:`累計：${exp}EXP（最高到達！）`;let st=`なし（あと${Math.max(0,60-mm)}分でルーキー！）`;if(mm>=1800)st=`【${mo}月の伝説】`;else if(mm>=900)st=`【${mo}月の鬼練マスター】`;else if(mm>=300)st=`【${mo}月の努力家】`;else if(mm>=60)st=`【${mo}月のルーキー】`;$("sTxt").textContent=st;$("mTxt").textContent=mo+"月の練習："+mm+"分";$("shArea").value=`#音ログ で累計${exp}EXP達成！\n称号：【${rk[1]}】\n${mo}月の練習：${mm}分`;$("shBox").style.display="none";$("cpSt").textContent="";}
+function showNote(inst){const insts=[...$("list").children].map(r=>r.firstChild.textContent);curN=inst&&insts.includes(inst)?inst:(insts[0]||"共通");$("nBtns").innerHTML="";insts.forEach(n=>{const b=document.createElement("button");b.textContent=n===curN?"【"+n+"】":n;if(n!==curN)b.className="sub";b.onclick=()=>showNote(n);$("nBtns").append(b);});$("nInstTitle").textContent=curN+" のノート";const d=notes[curN]||{date:"",place:"",memo:""};$("nDate").value=d.date||"";$("nPlace").value=d.place||"";$("nMemo").value=d.memo||"";$("nMsg").textContent="";}
+$("sNote").onclick=()=>{if(!curN)return;notes[curN]={date:$("nDate").value,place:$("nPlace").value,memo:$("nMemo").value};save();$("nMsg").textContent="保存したわよ！";};
+$("shBtn").onclick=()=>$("shBox").style.display="block";$("cpBtn").onclick=()=>{$("shArea").select();document.execCommand("copy");$("cpSt").textContent="コピー完了！";};
+$("nRec").onclick=()=>{showHist("すべて");go("vHist");};$("nRew").onclick=()=>{showRew();go("vRew");};$("nNote").onclick=()=>{showNote();go("vNote");};load();
+</script>
+</body>
+</html>
